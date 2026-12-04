@@ -26,16 +26,36 @@ Ces stories ne se choisissent pas : elles font partie du socle commun. L'équipe
 
 L'univers est inspiré de *Jumanji* (décision de l'équipe, voir « Décisions de l'équipe »). Seuls les noms des personnages et leurs points forts et faibles sont repris : aucune image, aucun dialogue, aucune scène du film. Les noms restent des libellés : ils sont rangés dans `lexique.dart`, et le domaine ne manipule que des codes.
 
-Chaque passeur a un niveau dans quatre compétences : **agilité**, **force**, **intelligence** et **discrétion**. Au rang 1, chaque compétence va de 1 à 5 :
+Chaque passeur a un niveau dans quatre compétences : **agilité**, **force**, **intelligence** et **discrétion**. Au départ (rang 0), chaque compétence va de 1 à 5, et chaque passeur a le même total de 12 points :
 
 | Passeur | Agilité | Force | Intelligence | Discrétion | Points forts et points faibles |
 |---|---|---|---|---|---|
-| Dr Bravestone | 4 | **5** | 3 | 3 | Force et escalade, aucun vrai point faible |
-| Finbar | 1 | 1 | **4** | 3 | Expert en zoologie, peu rapide et peu fort |
-| Ruby | **5** | 3 | 2 | 4 | Combat et souplesse, se déplace sans bruit |
-| Shelly Oberon | 2 | 1 | **5** | 3 | Cartographie et archéologie, peu d'endurance |
+| Dr Bravestone | 3 | **5** | 2 | 2 | Force et escalade, intelligence basse |
+| Finbar | 2 | 1 | 4 | **5** | Expert en zoologie, discret, peu fort |
+| Ruby | **4** | 3 | 2 | 3 | Combat et souplesse, se déplace sans bruit |
+| Shelly Oberon | 2 | 1 | **5** | 4 | Cartographie et archéologie, peu d'endurance |
 
-Chaque gain de rang ajoute **+1 dans chacune des quatre compétences**. Exemple : Finbar au rang 3 a agilité 3, force 3, intelligence 6, discrétion 5.
+Chaque gain de rang ajoute **+1 dans chacune des quatre compétences**. Exemple : Finbar au rang 3 a agilité 5, force 4, intelligence 7, discrétion 8 (total 24).
+
+Chaque passeur a aussi **20 points de souffle** au rang 0 : la même valeur pour tous. Chaque gain de rang ajoute **2 points de souffle** et **+1 dans chaque compétence**. Les rangs vont de **0 à 10**. Au rang 10, un passeur a 40 points de souffle et +10 dans chaque compétence par rapport au rang 0.
+
+### Rangs et expérience
+
+Le renom (expérience) fait monter le rang. Le seuil de chaque rang vaut 1,5 fois le seuil du rang précédent, arrondi à l'entier le plus proche, à partir de 100 pour passer du rang 0 au rang 1.
+
+| Rang | Expérience pour atteindre le rang | Expérience à gagner pour le rang suivant |
+|---|---|---|
+| 0 | 0 | 100 |
+| 1 | 100 | 150 |
+| 2 | 250 | 225 |
+| 3 | 475 | 338 |
+| 4 | 813 | 506 |
+| 5 | 1 319 | 759 |
+| 6 | 2 078 | 1 139 |
+| 7 | 3 217 | 1 709 |
+| 8 | 4 926 | 2 563 |
+| 9 | 7 489 | 3 844 |
+| 10 | 11 333 | — (rang maximum) |
 
 Les libellés affichés du monde (noms des rangs, lieux, textes) se rangent dans un seul fichier, `lib/core/presentation/lexique.dart`. Le domaine ne connaît que les codes.
 
@@ -43,14 +63,14 @@ Les libellés affichés du monde (noms des rangs, lieux, textes) se rangent dans
 
 > L'équipe en retient 3 à 5 pour les premières séances, ajuste le texte et décide. Les sous-règles du clou non retenues ici restent à livrer plus tard : le clou niveau 1 est obligatoire. Les stories écartées restent ici, barrées, avec la raison dans « Décisions de l'équipe ».
 
-1. En tant que greffier, je veux inscrire un passeur d'une voie donnée, avec le souffle du rang 1 de cette voie, afin que son registre existe dès son arrivée au comptoir.
+1. En tant que greffier, je veux inscrire un passeur d'une voie donnée, avec le souffle de départ commun (20 points), afin que son registre existe dès son arrivée au comptoir.
 2. En tant que greffier, je veux ouvrir une route (nature du péril, péril, usure, renom promis), afin que les traversées puissent être jugées contre une route connue.
 3. En tant que greffier, je veux saisir l'éclat de la lune pour un passeur et une route et obtenir le total et le passage tenu ou rompu, afin que chaque traversée soit jugée de la même façon (règle 3).
 4. En tant que greffier, je veux que l'éclat soit un entier de 1 à 20, qu'un éclat de 20 (pleine cendrelune) donne toujours un passage tenu (`tenue_pleine_lune`) et un éclat de 1 (lune noire) toujours un passage rompu (`rompue_lune_noire`), quel que soit le total, afin que les lunes franches décident de l'issue (règle 2).
 5. En tant que greffier, je veux qu'un passeur épuisé (souffle à 0) ne puisse pas être jugé et que l'usure du souffle soit appliquée avec un plancher à 0, afin que les soldes ne soient plus contestées (règles 1 et 4). Je veux aussi pouvoir accorder un repos à un passeur épuisé.
-6. En tant que greffier, je veux que le renom soit cumulé et que le rang change aux seuils prévus, afin que l'on puisse expliquer pourquoi un passeur est à tel rang (règles 5 et 6).
+6. En tant que greffier, je veux que le renom soit cumulé et que le rang change aux seuils du tableau « Rangs et expérience », afin que l'on puisse expliquer pourquoi un passeur est à tel rang (règles 5 et 6).
 7. En tant que passeur, je veux consulter ma fiche avec l'historique de mes traversées, afin de suivre mon souffle et mon rang. En tant que greffier, je veux voir quels passeurs sont épuisés et lesquels vont changer de rang.
-8. En tant que greffier, je veux que chaque passeur ait un niveau en agilité, force, intelligence et discrétion, et que chaque gain de rang ajoute 1 point à chacune de ces compétences, afin que la progression d'un passeur soit visible et explicable. Critères : Dr Bravestone au rang 1 a agilité 4, force 5, intelligence 3, discrétion 3 ; au rang 2, il a agilité 5, force 6, intelligence 4, discrétion 4. Les compétences entrent dans le calcul du total d'une traversée (règle 3 précisée ci-dessous).
+8. En tant que greffier, je veux que chaque passeur ait un niveau en agilité, force, intelligence et discrétion, et que chaque gain de rang ajoute 1 point à chacune de ces compétences, afin que la progression d'un passeur soit visible et explicable. Critères : Dr Bravestone au rang 0 a agilité 3, force 5, intelligence 2, discrétion 2 ; au rang 1, il a agilité 4, force 6, intelligence 3, discrétion 3. Les compétences entrent dans le calcul du total d'une traversée (règle 3 précisée ci-dessous).
 9. En tant que joueur, je veux choisir au début de la partie un seul passeur parmi les quatre, afin de jouer avec lui ; les autres ne jouent pas pendant cette partie. Critère : sans passeur sélectionné, aucune traversée ne peut être jugée.
 
 ### Règle 3 précisée : le total d'une traversée
@@ -80,11 +100,11 @@ Chaque voie porte le nom d'un passeur de départ : un passeur appartient à la v
 | Voie (passeur) | Compétence associée | Code du domaine |
 |---|---|---|
 | Dr Bravestone | Force (5) | `bravestone` |
-| Finbar | Intelligence (4) | `finbar` |
-| Ruby | Agilité (5) | `ruby` |
+| Finbar | Discrétion (5) | `finbar` |
+| Ruby | Agilité (4) | `ruby` |
 | Shelly Oberon | Intelligence (5) | `shelly_oberon` |
 
-Les noms des voies sont des libellés : ils se rangent dans `lexique.dart`, et le domaine ne manipule que les codes. Deux points restent à trancher : Finbar et Shelly Oberon partagent l'intelligence, et la discrétion n'est la compétence la plus haute d'aucun passeur.
+Les noms des voies sont des libellés : ils se rangent dans `lexique.dart`, et le domaine ne manipule que les codes. Chaque compétence est la plus haute d'un seul passeur.
 
 ## Première user story conseillée
 
@@ -92,8 +112,8 @@ Story 3 de la liste « À choisir pour commencer », limitée au total et au pas
 
 Critères d'acceptation :
 
-- Dr Bravestone (force 5, discrétion 3), une route `faune` de péril 17, un éclat de 15 : total 15 + 5 − 3 = 17 ≥ 17, passage tenu (`tenue`).
-- Même passeur, même route, éclat 14 : total 14 + 5 − 3 = 16 < 17, passage rompu (`rompue`).
+- Dr Bravestone (force 5, discrétion 2), une route `faune` de péril 17, un éclat de 14 : total 14 + 5 − 2 = 17 ≥ 17, passage tenu (`tenue`).
+- Même passeur, même route, éclat 13 : total 13 + 5 − 2 = 16 < 17, passage rompu (`rompue`).
 - Finbar (intelligence 4, force 1), une route `chasseurs` de péril 10, un éclat de 7 : total 7 + 4 − 1 = 10 ≥ 10, passage tenu (`tenue`).
 
 ## Rôles dans l'équipe
@@ -132,5 +152,9 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - 04/12/2026 : univers inspiré de *Jumanji* avec quatre passeurs (Dr Bravestone, Finbar, Ruby, Shelly Oberon) et quatre compétences (agilité, force, intelligence, discrétion), +1 dans chaque compétence à chaque gain de rang. Décidé par l'équipe avec le professeur. Référence de l'accord : à compléter.
 - 04/12/2026 : la compétence liée à la nature de la route entre dans le total de la règle 3 ; au début de la partie, le joueur choisit un seul passeur. Décidé par l'équipe. Pourquoi : les compétences doivent peser sur les dés, et une partie se joue avec un seul personnage. Table nature → compétence et accord du professeur : à compléter.
+- 04/12/2026 : progression : +2 points de souffle par gain de rang, rang maximum 10. Décidé par l'équipe. Accord du professeur : à compléter.
+- 04/12/2026 : rangs de 0 à 10, départ au rang 0. Seuils d'expérience : chaque seuil vaut 1,5 fois le précédent (100 pour le rang 0 vers 1). Décidé par l'équipe. Accord du professeur : à compléter.
+- 04/12/2026 : souffle de départ identique pour tous les passeurs (20 points au rang 0). Décidé par l'équipe. Pourquoi : des chances de départ égales. Accord du professeur : à compléter.
+- 04/12/2026 : profils de départ rééquilibrés : chaque passeur a 12 points de compétence (Bravestone 3/5/2/2, Finbar 2/1/4/5, Ruby 4/3/2/3, Shelly Oberon 2/1/5/4). Les paires bonus/malus des routes couvrent chaque compétence une fois en bonus et une fois en malus. Décidé par l'équipe. Accord du professeur : à compléter.
 - 04/12/2026 : règle 3 : le total = éclat + niveau de la compétence bonus de la route − niveau de sa compétence malus. Les routes prennent des noms de la jungle (`jungle`, `faune`, `chasseurs`, `temple`). Décidé par l'équipe. Pourquoi : chaque route doit avoir un effet bonus et un effet malus lisibles. Accord du professeur : à compléter.
-- (Remplacée par la ligne ci-dessus) 04/12/2026 : dans la règle 3, le total ne contient plus le bonus de voie ni le rang, seulement l'éclat et la compétence liée à la nature de la route. Quatre voies retenues, nommées d'après les quatre passeurs de départ et liées à leur compétence la plus haute (Dr Bravestone : force ; Finbar et Shelly Oberon : intelligence ; Ruby : agilité). Décidé par l'équipe. Pourquoi : un total qui dépend des compétences est plus simple à expliquer. Accord du professeur : à compléter.
+- (Remplacée par la ligne ci-dessus) 04/12/2026 : dans la règle 3, le total ne contient plus le bonus de voie ni le rang, seulement l'éclat et la compétence liée à la nature de la route. Quatre voies retenues, nommées d'après les quatre passeurs de départ et liées à leur compétence la plus haute (Dr Bravestone : force ; Finbar : discrétion ; Ruby : agilité ; Shelly Oberon : intelligence). Décidé par l'équipe. Pourquoi : un total qui dépend des compétences est plus simple à expliquer. Accord du professeur : à compléter.
