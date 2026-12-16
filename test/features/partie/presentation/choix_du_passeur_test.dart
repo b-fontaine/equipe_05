@@ -49,6 +49,27 @@ void main() {
     expect(find.text('Inscrire Ruby'), findsOneWidget);
   });
 
+  testWidgets('le bouton Registre de la barre reste inactif sans passeur', (
+    tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    final registre = find.widgetWithText(TextButton, 'Registre');
+    expect(tester.widget<TextButton>(registre).onPressed, isNull);
+
+    await tester.tap(find.text('Registre'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(RegistrePage), findsNothing);
+
+    await tester.tap(find.text('Ruby'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextButton>(registre).onPressed, isNotNull);
+
+    await tester.tap(find.text('Registre'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RegistrePage), findsOneWidget);
+  });
+
   testWidgets(
     'depuis l’inscription, le joueur revient au choix de son passeur',
     (tester) async {

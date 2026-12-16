@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../helpers/ouvrir_application.dart';
 
 Future<void> ouvrirLeRegistre(WidgetTester tester) async {
+  // On ne passe à l'interface suivante qu'après avoir choisi son passeur.
+  await tester.tap(find.text('Ruby'));
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Registre'));
   await tester.pumpAndSettle();
 }

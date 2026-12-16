@@ -8,6 +8,13 @@ void main() {
     expect(() => exigerPasseurChoisi(null), throwsA(isA<AucunPasseurChoisi>()));
   });
 
+  test('le message demande de choisir un passeur avant de continuer', () {
+    expect(
+      const AucunPasseurChoisi().toString(),
+      contains('choisissez votre passeur avant de continuer'),
+    );
+  });
+
   test('avec un passeur choisi, la règle renvoie ce passeur', () {
     expect(exigerPasseurChoisi(Voie.ruby), Voie.ruby);
   });
