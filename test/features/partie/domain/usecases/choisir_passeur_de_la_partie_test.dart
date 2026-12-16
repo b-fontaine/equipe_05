@@ -22,9 +22,9 @@ void main() {
       UtilisateurCourantSimule(role: Role.joueur),
     );
 
-    await choisir(Voie.finbar);
+    await choisir(Voie.corvin);
 
-    expect(await partie.passeurChoisi(), Voie.finbar);
+    expect(await partie.passeurChoisi(), Voie.corvin);
   });
 
   test(
@@ -35,10 +35,10 @@ void main() {
         UtilisateurCourantSimule(role: Role.joueur),
       );
 
-      await choisir(Voie.bravestone);
-      await choisir(Voie.ruby);
+      await choisir(Voie.marrelin);
+      await choisir(Voie.lysande);
 
-      expect(await partie.passeurChoisi(), Voie.ruby);
+      expect(await partie.passeurChoisi(), Voie.lysande);
     },
   );
 
@@ -48,7 +48,7 @@ void main() {
       UtilisateurCourantSimule(role: Role.meneur),
     );
 
-    await expectLater(choisir(Voie.finbar), throwsA(isA<AccesRefuse>()));
+    await expectLater(choisir(Voie.corvin), throwsA(isA<AccesRefuse>()));
     expect(await partie.passeurChoisi(), isNull);
   });
 }

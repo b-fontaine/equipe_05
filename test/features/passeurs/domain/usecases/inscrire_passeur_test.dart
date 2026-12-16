@@ -13,7 +13,7 @@ void main() {
 
   const sauvegarde = Passeur(
     id: 1,
-    voie: Voie.ruby,
+    voie: Voie.lysande,
     rang: 0,
     renom: 0,
     souffle: 20,
@@ -25,7 +25,7 @@ void main() {
     ),
   );
 
-  setUpAll(() => registerFallbackValue(Passeur.inscrire(Voie.ruby)));
+  setUpAll(() => registerFallbackValue(Passeur.inscrire(Voie.lysande)));
 
   setUp(() {
     repository = MockPasseursRepository();
@@ -38,10 +38,10 @@ void main() {
     () async {
       final inscrire = InscrirePasseur(repository);
 
-      final passeur = await inscrire(voie: Voie.ruby);
+      final passeur = await inscrire(voie: Voie.lysande);
 
       expect(passeur, sauvegarde);
-      verify(() => repository.enregistrer(Passeur.inscrire(Voie.ruby)))
+      verify(() => repository.enregistrer(Passeur.inscrire(Voie.lysande)))
           .called(1);
     },
   );

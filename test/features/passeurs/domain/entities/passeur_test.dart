@@ -8,9 +8,9 @@ void main() {
   test(
     'inscrire un passeur le place au rang 0, renom 0, souffle de départ',
     () {
-      final passeur = Passeur.inscrire(Voie.bravestone);
+      final passeur = Passeur.inscrire(Voie.marrelin);
 
-      expect(passeur.voie, Voie.bravestone);
+      expect(passeur.voie, Voie.marrelin);
       expect(passeur.rang, 0);
       expect(passeur.renom, 0);
       expect(passeur.souffle, 20);
@@ -20,17 +20,17 @@ void main() {
 
   test('le passeur inscrit reçoit le profil de départ de sa voie', () {
     expect(
-      Passeur.inscrire(Voie.bravestone).competences,
+      Passeur.inscrire(Voie.marrelin).competences,
       const Competences(agilite: 3, force: 5, intelligence: 2, discretion: 2),
     );
   });
 
   test('les quatre voies portent les codes du domaine', () {
     expect(Voie.values.map((v) => v.code), [
-      'bravestone',
-      'finbar',
-      'ruby',
-      'shelly_oberon',
+      'marrelin',
+      'corvin',
+      'lysande',
+      'ondine_tallis',
     ]);
   });
 }

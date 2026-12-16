@@ -3,8 +3,8 @@ import '../../features/passeurs/domain/entities/voie.dart';
 
 /// Nom affiché d'une voie (passeur de départ).
 String libelleVoie(Voie voie) => switch (voie) {
-  Voie.bravestone => 'Dr Bravestone',
-  Voie.finbar => 'Finbar',
-  Voie.ruby => 'Ruby',
-  Voie.shellyOberon => 'Shelly Oberon',
+  Voie.marrelin => 'Dr Marrelin',
+  Voie.corvin => 'Corvin',
+  Voie.lysande => 'Lysande',
+  Voie.ondineTallis => 'Ondine Tallis',
 };

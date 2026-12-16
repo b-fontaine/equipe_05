@@ -10,7 +10,7 @@ class Passeurs extends Table {
 
   IntColumn get id => integer().autoIncrement()();
 
-  /// Code de la voie, colonne `voie` (ex. : `ruby`).
+  /// Code de la voie, colonne `voie` (ex. : `lysande`).
   TextColumn get voie => text()();
 
   /// Rang courant, colonne `rang`, de 0 à 10.

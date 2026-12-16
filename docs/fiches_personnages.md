@@ -26,16 +26,16 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 
 | Passeur (voie) | Agilité | Force | Intelligence | Discrétion | Total compétences | Souffle |
 |---|---|---|---|---|---|---|
-| Dr Bravestone | 3 | **5** | 2 | 2 | 12 | 20 |
-| Finbar | 2 | 1 | 4 | **5** | 12 | 20 |
-| Ruby | **4** | 3 | 2 | 3 | 12 | 20 |
-| Shelly Oberon | 2 | 1 | **5** | 4 | 12 | 20 |
+| Dr Marrelin | 3 | **5** | 2 | 2 | 12 | 20 |
+| Corvin | 2 | 1 | 4 | **5** | 12 | 20 |
+| Lysande | **4** | 3 | 2 | 3 | 12 | 20 |
+| Ondine Tallis | 2 | 1 | **5** | 4 | 12 | 20 |
 
 ---
 
-## Fiche : Dr Bravestone
+## Fiche : Dr Marrelin
 
-- **Voie** : `bravestone`
+- **Voie** : `marrelin`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : force (5)
 - **Points forts** : force et escalade.
@@ -48,9 +48,9 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 | Intelligence | 2 |
 | Discrétion | 2 |
 
-## Fiche : Finbar
+## Fiche : Corvin
 
-- **Voie** : `finbar`
+- **Voie** : `corvin`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : discrétion (5)
 - **Points forts** : expert en zoologie, discret.
@@ -63,9 +63,9 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 | Intelligence | 4 |
 | Discrétion | 5 |
 
-## Fiche : Ruby
+## Fiche : Lysande
 
-- **Voie** : `ruby`
+- **Voie** : `lysande`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : agilité (4)
 - **Points forts** : combat, souplesse et déplacement sans bruit.
@@ -78,9 +78,9 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 | Intelligence | 2 |
 | Discrétion | 3 |
 
-## Fiche : Shelly Oberon
+## Fiche : Ondine Tallis
 
-- **Voie** : `shelly_oberon`
+- **Voie** : `ondine_tallis`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : intelligence (5)
 - **Points forts** : cartographie et archéologie.

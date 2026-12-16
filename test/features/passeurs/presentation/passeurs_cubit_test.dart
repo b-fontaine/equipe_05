@@ -13,9 +13,9 @@ import 'package:projet_fil_rouge/features/passeurs/presentation/passeurs_state.d
 import '../../../helpers/fausses_pieces.dart';
 
 void main() {
-  const ruby = Passeur(
+  const lysande = Passeur(
     id: 1,
-    voie: Voie.ruby,
+    voie: Voie.lysande,
     rang: 0,
     renom: 0,
     souffle: 20,
@@ -28,12 +28,12 @@ void main() {
   );
   late MockPasseursRepository repository;
 
-  setUpAll(() => registerFallbackValue(Passeur.inscrire(Voie.ruby)));
+  setUpAll(() => registerFallbackValue(Passeur.inscrire(Voie.lysande)));
 
   setUp(() {
     repository = MockPasseursRepository();
     when(() => repository.tous()).thenAnswer((_) async => []);
-    when(() => repository.enregistrer(any())).thenAnswer((_) async => ruby);
+    when(() => repository.enregistrer(any())).thenAnswer((_) async => lysande);
   });
 
   PasseursCubit construire() => PasseursCubit(
@@ -53,11 +53,12 @@ void main() {
 
   blocTest<PasseursCubit, PasseursState>(
     'inscrire ajoute le passeur de la voie au registre affiché',
-    setUp: () => when(() => repository.tous()).thenAnswer((_) async => [ruby]),
+    setUp: () =>
+        when(() => repository.tous()).thenAnswer((_) async => [lysande]),
     build: construire,
-    act: (cubit) => cubit.inscrire(Voie.ruby),
+    act: (cubit) => cubit.inscrire(Voie.lysande),
     expect: () => [
-      const PasseursPret(passeurs: [ruby]),
+      const PasseursPret(passeurs: [lysande]),
     ],
     verify: (_) => verify(() => repository.enregistrer(any())).called(1),
   );

@@ -17,20 +17,20 @@ void main() {
   tearDown(() => base.close());
 
   test('enregistrer attribue un identifiant et conserve la fiche', () async {
-    final sauve = await repository.enregistrer(Passeur.inscrire(Voie.finbar));
+    final sauve = await repository.enregistrer(Passeur.inscrire(Voie.corvin));
 
     expect(sauve.id, isNotNull);
-    expect(sauve.voie, Voie.finbar);
+    expect(sauve.voie, Voie.corvin);
     expect(sauve.souffle, 20);
     expect(sauve.rang, 0);
-    expect(sauve.competences, Passeur.inscrire(Voie.finbar).competences);
+    expect(sauve.competences, Passeur.inscrire(Voie.corvin).competences);
   });
 
   test('tous renvoie les passeurs inscrits, relus depuis la base', () async {
     final premier = await repository.enregistrer(
-      Passeur.inscrire(Voie.bravestone),
+      Passeur.inscrire(Voie.marrelin),
     );
-    final second = await repository.enregistrer(Passeur.inscrire(Voie.ruby));
+    final second = await repository.enregistrer(Passeur.inscrire(Voie.lysande));
 
     final tous = await repository.tous();
 

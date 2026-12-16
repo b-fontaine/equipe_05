@@ -33,15 +33,15 @@ void main() {
   blocTest<PartieCubit, PartieState>(
     'le joueur choisit un passeur, affiché comme choisi',
     build: () => construire(Role.joueur),
-    act: (cubit) => cubit.choisir(Voie.finbar),
-    expect: () => [const PartiePrete(choisi: Voie.finbar)],
+    act: (cubit) => cubit.choisir(Voie.corvin),
+    expect: () => [const PartiePrete(choisi: Voie.corvin)],
   );
 
   blocTest<PartieCubit, PartieState>(
     'le meneur voit le refus, et aucun passeur n’est choisi',
     build: () => construire(Role.meneur),
     seed: () => const PartiePrete(),
-    act: (cubit) => cubit.choisir(Voie.finbar),
+    act: (cubit) => cubit.choisir(Voie.corvin),
     expect: () => [
       isA<PartiePrete>()
           .having((s) => s.choisi, 'choisi', isNull)
@@ -54,8 +54,8 @@ void main() {
     build: () => construire(Role.meneur),
     seed: () => const PartiePrete(),
     act: (cubit) async {
-      await cubit.choisir(Voie.finbar);
-      await cubit.choisir(Voie.finbar);
+      await cubit.choisir(Voie.corvin);
+      await cubit.choisir(Voie.corvin);
     },
     expect: () => [
       isA<PartiePrete>().having((s) => s.alerte, 'alerte', isNotNull),

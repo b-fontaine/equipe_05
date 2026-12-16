@@ -76,7 +76,7 @@ void main() {
         .into(base.passeurs)
         .insert(
           PasseursCompanion.insert(
-            voie: 'ruby',
+            voie: 'lysande',
             souffle: -1,
             agilite: 4,
             force: 3,

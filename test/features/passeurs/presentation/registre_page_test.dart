@@ -17,11 +17,11 @@ void main() {
     await ouvrirApplication(tester);
     await ouvrirLeRegistre(tester);
 
-    await tester.tap(find.text('Inscrire Ruby'));
+    await tester.tap(find.text('Inscrire Lysande'));
     await tester.pumpAndSettle();
 
-    // « Ruby » figure aussi comme choix de la partie : on cherche la ligne du registre.
-    expect(find.widgetWithText(ListTile, 'Ruby'), findsOneWidget);
+    // « Lysande » figure aussi comme choix de la partie : on cherche la ligne du registre.
+    expect(find.widgetWithText(ListTile, 'Lysande'), findsOneWidget);
     expect(find.textContaining('Rang 0 · Souffle 20'), findsOneWidget);
   });
 

@@ -16,6 +16,6 @@ void main() {
   });
 
   test('avec un passeur choisi, la règle renvoie ce passeur', () {
-    expect(exigerPasseurChoisi(Voie.ruby), Voie.ruby);
+    expect(exigerPasseurChoisi(Voie.lysande), Voie.lysande);
   });
 }

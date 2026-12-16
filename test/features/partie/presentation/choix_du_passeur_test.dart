@@ -9,10 +9,10 @@ void main() {
   testWidgets('le joueur choisit son passeur pour la partie', (tester) async {
     await ouvrirApplication(tester);
 
-    await tester.tap(find.text('Finbar'));
+    await tester.tap(find.text('Corvin'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Passeur choisi : Finbar'), findsOneWidget);
+    expect(find.text('Passeur choisi : Corvin'), findsOneWidget);
   });
 
   testWidgets('le meneur voit le refus pour choisir un passeur', (
@@ -22,11 +22,11 @@ void main() {
 
     await tester.tap(find.text('Meneur'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Finbar'));
+    await tester.tap(find.text('Corvin'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Accès refusé'), findsOneWidget);
-    expect(find.text('Passeur choisi : Finbar'), findsNothing);
+    expect(find.text('Passeur choisi : Corvin'), findsNothing);
   });
 
   testWidgets('on ne passe à l’inscription qu’après avoir choisi son passeur', (
@@ -40,13 +40,13 @@ void main() {
     );
     expect(tester.widget<FilledButton>(continuer).onPressed, isNull);
 
-    await tester.tap(find.text('Ruby'));
+    await tester.tap(find.text('Lysande'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continuer vers l’inscription'));
     await tester.pumpAndSettle();
 
     expect(find.byType(RegistrePage), findsOneWidget);
-    expect(find.text('Inscrire Ruby'), findsOneWidget);
+    expect(find.text('Inscrire Lysande'), findsOneWidget);
   });
 
   testWidgets('le bouton Registre de la barre reste inactif sans passeur', (
@@ -74,7 +74,7 @@ void main() {
     'depuis l’inscription, le joueur revient au choix de son passeur',
     (tester) async {
       await ouvrirApplication(tester);
-      await tester.tap(find.text('Ruby'));
+      await tester.tap(find.text('Lysande'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continuer vers l’inscription'));
       await tester.pumpAndSettle();
@@ -83,7 +83,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(RegistrePage), findsNothing);
-      expect(find.text('Passeur choisi : Ruby'), findsOneWidget);
+      expect(find.text('Passeur choisi : Lysande'), findsOneWidget);
     },
   );
 }

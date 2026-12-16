@@ -1,9 +1,9 @@
 // Les quatre voies (passeurs de départ) : le domaine ne manipule que ces codes, jamais les noms affichés.
 enum Voie {
-  bravestone('bravestone'),
-  finbar('finbar'),
-  ruby('ruby'),
-  shellyOberon('shelly_oberon');
+  marrelin('marrelin'),
+  corvin('corvin'),
+  lysande('lysande'),
+  ondineTallis('ondine_tallis');
 
   const Voie(this.code);
 
