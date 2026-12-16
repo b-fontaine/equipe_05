@@ -97,4 +97,4 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 
 ## Points à trancher
 
-- Les routes et leurs paires bonus/malus sont une proposition, à valider avec le professeur.
+- Aucun point en suspens : les routes et leurs paires bonus/malus ont été validées avec le professeur.
