@@ -19,6 +19,10 @@ import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
 import '../../features/passeurs/domain/usecases/inscrire_passeur.dart';
 import '../../features/passeurs/domain/usecases/lire_passeurs.dart';
 import '../../features/passeurs/presentation/passeurs_cubit.dart';
+import '../../features/traversees/domain/usecases/inscrire_passeur_choisi.dart';
+import '../../features/traversees/domain/usecases/juger_la_lune.dart';
+import '../../features/traversees/domain/usecases/lire_passeur_en_jeu.dart';
+import '../../features/traversees/presentation/traversee_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -78,5 +82,19 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   sl.registerFactory<LirePasseurChoisi>(() => LirePasseurChoisi(sl()));
   sl.registerFactory<PartieCubit>(
     () => PartieCubit(choisirPasseurDeLaPartie: sl(), lirePasseurChoisi: sl()),
+  );
+
+  // Feature traversees (règles 1 et 2) : domain, puis presentation.
+  sl.registerFactory<LirePasseurEnJeu>(() => LirePasseurEnJeu(sl(), sl()));
+  sl.registerFactory<JugerLaLune>(() => JugerLaLune(sl(), sl()));
+  sl.registerFactory<InscrirePasseurChoisi>(
+    () => InscrirePasseurChoisi(sl(), sl()),
+  );
+  sl.registerFactory<TraverseeCubit>(
+    () => TraverseeCubit(
+      lirePasseurEnJeu: sl(),
+      jugerLaLune: sl(),
+      inscrirePasseurChoisi: sl(),
+    ),
   );
 }
