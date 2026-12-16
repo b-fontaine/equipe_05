@@ -1,4 +1,4 @@
-// Règle (story 9) : sans passeur choisi, aucune traversée ne peut être jugée.
+// Règle (story 1) : sans passeur choisi, aucune traversée ne peut être jugée.
 import '../../../passeurs/domain/entities/voie.dart';
 
 /// Erreur levée quand une action exige un passeur choisi et qu'aucun ne l'est.

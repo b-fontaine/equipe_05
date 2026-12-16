@@ -1,4 +1,4 @@
-// Cas d'usage (story 1) : inscrire un passeur d'une voie donnée, au souffle de départ.
+// Cas d'usage (story 2) : inscrire un passeur d'une voie donnée, au souffle de départ.
 import '../entities/passeur.dart';
 import '../entities/voie.dart';
 import '../repositories/passeurs_repository.dart';

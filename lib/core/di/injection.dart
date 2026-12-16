@@ -60,7 +60,7 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     ),
   );
 
-  // Feature passeurs (story 1) : data, puis domain.
+  // Feature passeurs (story 2) : data, puis domain.
   sl.registerLazySingleton<PasseursRepository>(
     () => PasseursRepositoryDrift(sl()),
   );
@@ -70,7 +70,7 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     () => PasseursCubit(inscrirePasseur: sl(), lirePasseurs: sl()),
   );
 
-  // Feature partie (story 9) : data, puis domain.
+  // Feature partie (story 1) : data, puis domain.
   sl.registerLazySingleton<PartieRepository>(PartieEnMemoire.new);
   sl.registerFactory<ChoisirPasseurDeLaPartie>(
     () => ChoisirPasseurDeLaPartie(sl(), sl()),

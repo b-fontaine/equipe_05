@@ -1,4 +1,4 @@
-// Section « Choisir mon passeur » (story 9) : le joueur choisit un passeur parmi les quatre pour la partie.
+// Section « Choisir mon passeur » (story 1) : le joueur choisit un passeur parmi les quatre pour la partie.
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 

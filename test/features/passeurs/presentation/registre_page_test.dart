@@ -1,4 +1,4 @@
-// Tests de l'écran du registre (stories 1 et 9) : inscription, choix du passeur, refus, accessibilité.
+// Tests de l'écran du registre (story 2) : inscription, accessibilité. Le choix du passeur est sur la première interface.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,32 +20,6 @@ void main() {
     // « Ruby » figure aussi comme choix de la partie : on cherche la ligne du registre.
     expect(find.widgetWithText(ListTile, 'Ruby'), findsOneWidget);
     expect(find.textContaining('Rang 0 · Souffle 20'), findsOneWidget);
-  });
-
-  testWidgets('le joueur choisit son passeur pour la partie', (tester) async {
-    await ouvrirApplication(tester);
-    await ouvrirLeRegistre(tester);
-
-    await tester.tap(find.text('Finbar'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Passeur choisi : Finbar'), findsOneWidget);
-  });
-
-  testWidgets('le meneur voit le refus pour choisir un passeur', (
-    tester,
-  ) async {
-    await ouvrirApplication(tester);
-    await ouvrirLeRegistre(tester);
-
-    // Deux barres de rôle sont à l'écran (jets et registre) : on prend celle du registre.
-    await tester.tap(find.text('Meneur').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Finbar'));
-    await tester.pumpAndSettle();
-
-    expect(find.textContaining('Accès refusé'), findsOneWidget);
-    expect(find.text('Passeur choisi : Finbar'), findsNothing);
   });
 
   testWidgets('le registre respecte les règles d’accessibilité', (

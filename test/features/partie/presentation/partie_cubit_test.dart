@@ -1,4 +1,4 @@
-// Tests du PartieCubit (story 9) : le joueur choisit son passeur ; le meneur voit le refus.
+// Tests du PartieCubit (story 1) : le joueur choisit son passeur ; le meneur voit le refus.
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projet_fil_rouge/core/domain/roles/role.dart';

@@ -1,4 +1,4 @@
-// Cas d'usage protégé (story 9) : seul le joueur choisit le passeur de la partie.
+// Cas d'usage protégé (story 1) : seul le joueur choisit le passeur de la partie.
 import '../../../../core/domain/roles/require_role.dart';
 import '../../../../core/domain/roles/role.dart';
 import '../../../../core/domain/roles/utilisateur_courant.dart';

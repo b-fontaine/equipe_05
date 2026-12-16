@@ -1,4 +1,4 @@
-// Tests de la story 9 : le joueur choisit un seul passeur ; le meneur est refusé et rien n'est choisi.
+// Tests de la story 1 : le joueur choisit un seul passeur ; le meneur est refusé et rien n'est choisi.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projet_fil_rouge/core/domain/roles/require_role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/role.dart';

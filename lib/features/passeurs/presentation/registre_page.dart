@@ -1,10 +1,9 @@
-// Écran du registre du comptoir : inscrire un passeur (story 1), et choisir le sien pour la partie (story 9).
+// Écran du registre du comptoir : inscrire un passeur (story 2). Le choix du passeur se fait avant, sur la première interface (story 1).
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/lexique.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
-import '../../partie/presentation/choix_du_passeur_section.dart';
 import '../domain/entities/competences.dart';
 import '../domain/entities/passeur.dart';
 import '../domain/entities/voie.dart';
@@ -18,6 +17,8 @@ class RegistrePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        // Retour explicite au choix du passeur, où le joueur peut en changer.
+        leading: BackButton(onPressed: () => Navigator.of(context).maybePop()),
         title: const Text('Registre du comptoir'),
         actions: const [
           Padding(padding: .symmetric(horizontal: 8), child: SelecteurDeRole()),
@@ -47,8 +48,6 @@ class _Contenu extends StatelessWidget {
     return ListView(
       padding: const .all(16),
       children: [
-        const ChoixDuPasseurSection(),
-        const SizedBox(height: 24),
         Text(
           'Inscrire un passeur',
           style: Theme.of(context).textTheme.titleMedium,

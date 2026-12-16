@@ -63,15 +63,15 @@ Les libellés affichés du monde (noms des rangs, lieux, textes) se rangent dans
 
 > L'équipe en retient 3 à 5 pour les premières séances, ajuste le texte et décide. Les sous-règles du clou non retenues ici restent à livrer plus tard : le clou niveau 1 est obligatoire. Les stories écartées restent ici, barrées, avec la raison dans « Décisions de l'équipe ».
 
-1. En tant que greffier, je veux inscrire un passeur d'une voie donnée, avec le souffle de départ commun (20 points), afin que son registre existe dès son arrivée au comptoir.
-2. En tant que greffier, je veux ouvrir une route (nature du péril, péril, usure, renom promis), afin que les traversées puissent être jugées contre une route connue.
-3. En tant que greffier, je veux saisir l'éclat de la lune pour un passeur et une route et obtenir le total et le passage tenu ou rompu, afin que chaque traversée soit jugée de la même façon (règle 3).
-4. En tant que greffier, je veux que l'éclat soit un entier de 1 à 20, qu'un éclat de 20 (pleine cendrelune) donne toujours un passage tenu (`tenue_pleine_lune`) et un éclat de 1 (lune noire) toujours un passage rompu (`rompue_lune_noire`), quel que soit le total, afin que les lunes franches décident de l'issue (règle 2).
-5. En tant que greffier, je veux qu'un passeur épuisé (souffle à 0) ne puisse pas être jugé et que l'usure du souffle soit appliquée avec un plancher à 0, afin que les soldes ne soient plus contestées (règles 1 et 4). Je veux aussi pouvoir accorder un repos à un passeur épuisé.
-6. En tant que greffier, je veux que le renom soit cumulé et que le rang change aux seuils du tableau « Rangs et expérience », afin que l'on puisse expliquer pourquoi un passeur est à tel rang (règles 5 et 6).
-7. En tant que passeur, je veux consulter ma fiche avec l'historique de mes traversées, afin de suivre mon souffle et mon rang. En tant que greffier, je veux voir quels passeurs sont épuisés et lesquels vont changer de rang.
-8. En tant que greffier, je veux que chaque passeur ait un niveau en agilité, force, intelligence et discrétion, et que chaque gain de rang ajoute 1 point à chacune de ces compétences, afin que la progression d'un passeur soit visible et explicable. Critères : Dr Bravestone au rang 0 a agilité 3, force 5, intelligence 2, discrétion 2 ; au rang 1, il a agilité 4, force 6, intelligence 3, discrétion 3. Les compétences entrent dans le calcul du total d'une traversée (règle 3 précisée ci-dessous).
-9. En tant que joueur, je veux choisir au début de la partie un seul passeur parmi les quatre, afin de jouer avec lui ; les autres ne jouent pas pendant cette partie. Critère : sans passeur sélectionné, aucune traversée ne peut être jugée.
+1. En tant que joueur, je veux choisir au début de la partie un seul passeur parmi les quatre, afin de jouer avec lui ; les autres ne jouent pas pendant cette partie. Ce choix se fait sur la première interface, puis l'on passe à l'inscription (story 2). Critère : sans passeur sélectionné, aucune traversée ne peut être jugée.
+2. En tant que greffier, je veux inscrire un passeur d'une voie donnée, avec le souffle de départ commun (20 points), afin que son registre existe dès son arrivée au comptoir.
+3. En tant que greffier, je veux ouvrir une route (nature du péril, péril, usure, renom promis), afin que les traversées puissent être jugées contre une route connue.
+4. En tant que greffier, je veux saisir l'éclat de la lune pour un passeur et une route et obtenir le total et le passage tenu ou rompu, afin que chaque traversée soit jugée de la même façon (règle 3).
+5. En tant que greffier, je veux que l'éclat soit un entier de 1 à 20, qu'un éclat de 20 (pleine cendrelune) donne toujours un passage tenu (`tenue_pleine_lune`) et un éclat de 1 (lune noire) toujours un passage rompu (`rompue_lune_noire`), quel que soit le total, afin que les lunes franches décident de l'issue (règle 2).
+6. En tant que greffier, je veux qu'un passeur épuisé (souffle à 0) ne puisse pas être jugé et que l'usure du souffle soit appliquée avec un plancher à 0, afin que les soldes ne soient plus contestées (règles 1 et 4). Je veux aussi pouvoir accorder un repos à un passeur épuisé.
+7. En tant que greffier, je veux que le renom soit cumulé et que le rang change aux seuils du tableau « Rangs et expérience », afin que l'on puisse expliquer pourquoi un passeur est à tel rang (règles 5 et 6).
+8. En tant que passeur, je veux consulter ma fiche avec l'historique de mes traversées, afin de suivre mon souffle et mon rang. En tant que greffier, je veux voir quels passeurs sont épuisés et lesquels vont changer de rang.
+9. En tant que greffier, je veux que chaque passeur ait un niveau en agilité, force, intelligence et discrétion, et que chaque gain de rang ajoute 1 point à chacune de ces compétences, afin que la progression d'un passeur soit visible et explicable. Critères : Dr Bravestone au rang 0 a agilité 3, force 5, intelligence 2, discrétion 2 ; au rang 1, il a agilité 4, force 6, intelligence 3, discrétion 3. Les compétences entrent dans le calcul du total d'une traversée (règle 3 précisée ci-dessous).
 
 ### Règle 3 précisée : le total d'une traversée
 
@@ -108,7 +108,7 @@ Les noms des voies sont des libellés : ils se rangent dans `lexique.dart`, et l
 
 ## Première user story conseillée
 
-Story 3 de la liste « À choisir pour commencer », limitée au total et au passage (règle 3 de l'énoncé) : sans usure, sans renom, sans changement de rang. Elle sert de première story en séance 3, en TDD et en BDD.
+Story 4 de la liste « À choisir pour commencer », limitée au total et au passage (règle 3 de l'énoncé) : sans usure, sans renom, sans changement de rang. Elle sert de première story en séance 3, en TDD et en BDD.
 
 Critères d'acceptation :
 
@@ -150,6 +150,7 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
+- 16/12/2026 : la story du choix du passeur passe en première (story 1) ; le choix des personnages se fait sur la première interface, puis l'on passe à l'inscription (nouvelle story 2). Décidé par l'équipe. Pourquoi : le joueur choisit son personnage avant tout le reste. Accord du professeur : à compléter.
 - 04/12/2026 : univers inspiré de *Jumanji* avec quatre passeurs (Dr Bravestone, Finbar, Ruby, Shelly Oberon) et quatre compétences (agilité, force, intelligence, discrétion), +1 dans chaque compétence à chaque gain de rang. Décidé par l'équipe avec le professeur. Référence de l'accord : à compléter.
 - 04/12/2026 : la compétence liée à la nature de la route entre dans le total de la règle 3 ; au début de la partie, le joueur choisit un seul passeur. Décidé par l'équipe. Pourquoi : les compétences doivent peser sur les dés, et une partie se joue avec un seul personnage. Table nature → compétence et accord du professeur : à compléter.
 - 04/12/2026 : progression : +2 points de souffle par gain de rang, rang maximum 10. Décidé par l'équipe. Accord du professeur : à compléter.

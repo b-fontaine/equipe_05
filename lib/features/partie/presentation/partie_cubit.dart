@@ -1,4 +1,4 @@
-// Cubit du choix du passeur (story 9) : ne reçoit que des cas d'usage, jamais un repository.
+// Cubit du choix du passeur (story 1) : ne reçoit que des cas d'usage, jamais un repository.
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/domain/roles/require_role.dart';
