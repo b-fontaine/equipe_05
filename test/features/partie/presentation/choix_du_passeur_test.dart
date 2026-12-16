@@ -61,7 +61,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(RegistrePage), findsNothing);
 
-    await tester.tap(find.text('Ruby'));
+    await tester.tap(find.text('Lysande'));
     await tester.pumpAndSettle();
     expect(tester.widget<TextButton>(registre).onPressed, isNotNull);
 
