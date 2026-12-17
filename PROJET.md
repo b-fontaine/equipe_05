@@ -114,7 +114,7 @@ Critères d'acceptation :
 
 - Dr Marrelin (force 5, discrétion 2), une route `faune` de péril 17, un éclat de 14 : total 14 + 5 − 2 = 17 ≥ 17, passage tenu (`tenue`).
 - Même passeur, même route, éclat 13 : total 13 + 5 − 2 = 16 < 17, passage rompu (`rompue`).
-- Corvin (intelligence 4, force 1), une route `chasseurs` de péril 10, un éclat de 7 : total 7 + 4 − 1 = 10 ≥ 10, passage tenu (`tenue`).
+- Corvin (discrétion 5, agilité 3), une route `temple` de péril 10, un éclat de 8 : total 8 + 5 − 3 = 10 ≥ 10, passage tenu (`tenue`).
 
 ## Rôles dans l'équipe
 
@@ -152,7 +152,8 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - 16/12/2026 : le renom total nécessaire pour atteindre un rang vaut 1,5 fois celui du rang précédent (100 pour le rang 1, 3 844 pour le rang 10), au lieu de 1,5 fois le renom à gagner entre deux rangs ; cette décision remplace celle du 04/12/2026 sur les seuils. Décidé par l'équipe. Accord du professeur : validé.
 
-- 17/12/2026 : chaque passeur reçoit une classe d'aventurier affichée sur sa fiche (Dr Marrelin : guerrier ; Corvin : assassin ; Lysande : archère ; Ondine Tallis : mage), et l'interface prend un thème aventurier. La classe est un libellé : elle ne change ni les compétences ni les règles, et le domaine ne la connaît pas. Décidé par l'équipe. Accord du professeur : à compléter.
+- 17/12/2026 : chaque passeur reçoit une classe d'aventurier affichée sur sa fiche (Dr Marrelin : guerrier ; Corvin : assassin ; Lysande : archère ; Ondine Tallis : mage), et l'interface prend un thème aventurier. La classe est un libellé : elle ne change pas les règles, et le domaine ne la connaît pas (les profils de Corvin et d'Ondine Tallis ont été ajustés par la décision suivante). Décidé par l'équipe. Accord du professeur : à compléter.
+- 17/12/2026 : profils de départ de Corvin (agilité 3, force 2, intelligence 2, discrétion 5) et d'Ondine Tallis (agilité 2, force 2, intelligence 5, discrétion 3) ajustés à leur classe ; chaque passeur garde 12 points de compétence. Ces profils remplacent ceux de la décision du 04/12/2026. Décidé par l'équipe. Accord du professeur : à compléter.
 - 16/12/2026 : les noms des quatre passeurs sont remplacés par des noms inventés (Dr Marrelin, Corvin, Lysande, Ondine Tallis) pour respecter la règle du monde original ; les codes de voie deviennent `marrelin`, `corvin`, `lysande` et `ondine_tallis`, et les chiffres et capacités des fiches ne changent pas (cette décision remplace celle du 04/12/2026 sur l'inspiration d'une œuvre existante). Décidé par l'équipe. Accord du professeur : validé.
 
 - 16/12/2026 : la story du choix du passeur passe en première (story 1) ; le choix des personnages se fait sur la première interface, puis l'on passe à l'inscription (nouvelle story 2). Décidé par l'équipe. Pourquoi : le joueur choisit son personnage avant tout le reste. Accord du professeur : validé.
@@ -161,6 +162,6 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 - 04/12/2026 : progression : +2 points de souffle par gain de rang, rang maximum 10. Décidé par l'équipe. Accord du professeur : validé.
 - 04/12/2026 : rangs de 0 à 10, départ au rang 0. Seuils d'expérience : chaque seuil vaut 1,5 fois le renom à gagner précédent (100 pour le rang 0 vers 1) ; (seuils remplacés par la décision du 16/12/2026). Décidé par l'équipe. Accord du professeur : validé.
 - 04/12/2026 : souffle de départ identique pour tous les passeurs (20 points au rang 0). Décidé par l'équipe. Pourquoi : des chances de départ égales. Accord du professeur : validé.
-- 04/12/2026 : profils de départ rééquilibrés : chaque passeur a 12 points de compétence (Marrelin 3/5/2/2, Corvin 2/1/4/5, Lysande 4/3/2/3, Ondine Tallis 2/1/5/4). Les paires bonus/malus des routes couvrent chaque compétence une fois en bonus et une fois en malus. Décidé par l'équipe. Accord du professeur : validé.
+- 04/12/2026 : profils de départ rééquilibrés : chaque passeur a 12 points de compétence (Marrelin 3/5/2/2, Corvin 2/1/4/5, Lysande 4/3/2/3, Ondine Tallis 2/1/5/4 ; profils de Corvin et d'Ondine Tallis remplacés par la décision du 17/12/2026). Les paires bonus/malus des routes couvrent chaque compétence une fois en bonus et une fois en malus. Décidé par l'équipe. Accord du professeur : validé.
 - 04/12/2026 : règle 3 : le total = éclat + niveau de la compétence bonus de la route − niveau de sa compétence malus. Les routes prennent des noms de la jungle (`jungle`, `faune`, `chasseurs`, `temple`). Décidé par l'équipe. Pourquoi : chaque route doit avoir un effet bonus et un effet malus lisibles. Accord du professeur : validé.
 - (Remplacée par la ligne ci-dessus) 04/12/2026 : dans la règle 3, le total ne contient plus le bonus de voie ni le rang, seulement l'éclat et la compétence liée à la nature de la route. Quatre voies retenues, nommées d'après les quatre passeurs de départ et liées à leur compétence la plus haute (Dr Marrelin : force ; Corvin : discrétion ; Lysande : agilité ; Ondine Tallis : intelligence). Décidé par l'équipe. Pourquoi : un total qui dépend des compétences est plus simple à expliquer. Accord du professeur : validé.
