@@ -4,8 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/di/injection.dart';
 import 'core/presentation/role_cubit.dart';
+import 'core/presentation/theme_aventurier.dart';
 import 'features/jets/presentation/jets_cubit.dart';
-import 'features/jets/presentation/jets_page.dart';
+import 'features/partie/presentation/choix_du_passeur_page.dart';
 import 'features/partie/presentation/partie_cubit.dart';
 import 'features/passeurs/presentation/passeurs_cubit.dart';
 
@@ -23,12 +24,12 @@ class App extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Projet fil rouge',
-        theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.indigo)),
+        theme: themeAventurier(),
         // Libellés internes de Material (boutons, infobulles, dates) en français.
         locale: const Locale('fr', 'FR'),
         supportedLocales: const [Locale('fr', 'FR')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        home: const JetsPage(),
+        home: const ChoixDuPasseurPage(),
       ),
     );
   }

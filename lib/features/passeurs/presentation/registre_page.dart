@@ -2,8 +2,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/di/injection.dart';
 import '../../../core/presentation/lexique.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../../traversees/presentation/traversee_cubit.dart';
+import '../../traversees/presentation/traversee_page.dart';
 import '../domain/entities/competences.dart';
 import '../domain/entities/passeur.dart';
 import '../domain/entities/voie.dart';
@@ -62,6 +65,19 @@ class _Contenu extends StatelessWidget {
                 child: Text('Inscrire ${libelleVoie(voie)}'),
               ),
           ],
+        ),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              // Cubit créé à l'ouverture : il relit le passeur en jeu à chaque visite.
+              builder: (_) => BlocProvider(
+                create: (_) => sl<TraverseeCubit>()..charger(),
+                child: const TraversePage(),
+              ),
+            ),
+          ),
+          child: const Text('Juger une traversée'),
         ),
         const SizedBox(height: 24),
         Text(

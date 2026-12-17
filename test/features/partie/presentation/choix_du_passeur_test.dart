@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:projet_fil_rouge/features/passeurs/presentation/registre_page.dart';
+import 'package:projet_fil_rouge/features/partie/presentation/prologue_page.dart';
 
 import '../../../helpers/ouvrir_application.dart';
 
@@ -29,24 +30,24 @@ void main() {
     expect(find.text('Passeur choisi : Corvin'), findsNothing);
   });
 
-  testWidgets('on ne passe à l’inscription qu’après avoir choisi son passeur', (
+  testWidgets('on ne lance l’histoire qu’après avoir choisi son passeur', (
     tester,
   ) async {
     await ouvrirApplication(tester);
 
     final continuer = find.widgetWithText(
       FilledButton,
-      'Continuer vers l’inscription',
+      'Continuer vers le jugement',
     );
     expect(tester.widget<FilledButton>(continuer).onPressed, isNull);
 
     await tester.tap(find.text('Lysande'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continuer vers l’inscription'));
+    await tester.tap(find.text('Continuer vers le jugement'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(RegistrePage), findsOneWidget);
-    expect(find.text('Inscrire Lysande'), findsOneWidget);
+    expect(find.byType(ProloguePage), findsOneWidget);
+    expect(find.text('Entrer dans les Marches'), findsOneWidget);
   });
 
   testWidgets('le bouton Registre de la barre reste inactif sans passeur', (
@@ -70,20 +71,19 @@ void main() {
     expect(find.byType(RegistrePage), findsOneWidget);
   });
 
-  testWidgets(
-    'depuis l’inscription, le joueur revient au choix de son passeur',
-    (tester) async {
-      await ouvrirApplication(tester);
-      await tester.tap(find.text('Lysande'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Continuer vers l’inscription'));
-      await tester.pumpAndSettle();
+  testWidgets('depuis le prologue, le joueur revient au choix de son passeur', (
+    tester,
+  ) async {
+    await ouvrirApplication(tester);
+    await tester.tap(find.text('Lysande'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continuer vers le jugement'));
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.byTooltip('Retour'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Retour'));
+    await tester.pumpAndSettle();
 
-      expect(find.byType(RegistrePage), findsNothing);
-      expect(find.text('Passeur choisi : Lysande'), findsOneWidget);
-    },
-  );
+    expect(find.byType(ProloguePage), findsNothing);
+    expect(find.text('Passeur choisi : Lysande'), findsOneWidget);
+  });
 }

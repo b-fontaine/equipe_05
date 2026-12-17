@@ -13,9 +13,9 @@ void main() {
       discretion: 2,
     ),
     Voie.corvin: const Competences(
-      agilite: 2,
-      force: 1,
-      intelligence: 4,
+      agilite: 3,
+      force: 2,
+      intelligence: 2,
       discretion: 5,
     ),
     Voie.lysande: const Competences(
@@ -26,9 +26,9 @@ void main() {
     ),
     Voie.ondineTallis: const Competences(
       agilite: 2,
-      force: 1,
+      force: 2,
       intelligence: 5,
-      discretion: 4,
+      discretion: 3,
     ),
   };
 

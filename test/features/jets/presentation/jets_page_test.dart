@@ -10,6 +10,7 @@ void main() {
     tester,
   ) async {
     await ouvrirApplication(tester);
+    await ouvrirLesJets(tester);
 
     await tester.tap(find.text('Vider l’historique'));
     await tester.pumpAndSettle();
@@ -38,6 +39,7 @@ void main() {
     tester,
   ) async {
     await ouvrirApplication(tester, valeurDuDe: 12);
+    await ouvrirLesJets(tester);
 
     await verifierLesReglesDAccessibilite(tester);
 

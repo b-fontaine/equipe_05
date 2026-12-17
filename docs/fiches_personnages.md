@@ -24,17 +24,18 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 
 ## Tableau récapitulatif (rang 0)
 
-| Passeur (voie) | Agilité | Force | Intelligence | Discrétion | Total compétences | Souffle |
-|---|---|---|---|---|---|---|
-| Dr Marrelin | 3 | **5** | 2 | 2 | 12 | 20 |
-| Corvin | 2 | 1 | 4 | **5** | 12 | 20 |
-| Lysande | **4** | 3 | 2 | 3 | 12 | 20 |
-| Ondine Tallis | 2 | 1 | **5** | 4 | 12 | 20 |
+| Passeur (voie) | Classe | Agilité | Force | Intelligence | Discrétion | Total compétences | Souffle |
+|---|---|---|---|---|---|---|---|
+| Dr Marrelin | Guerrier | 3 | **5** | 2 | 2 | 12 | 20 |
+| Corvin | Assassin | 3 | 2 | 2 | **5** | 12 | 20 |
+| Lysande | Archère | **4** | 3 | 2 | 3 | 12 | 20 |
+| Ondine Tallis | Mage | 2 | 2 | **5** | 3 | 12 | 20 |
 
 ---
 
 ## Fiche : Dr Marrelin
 
+- **Classe** : Guerrier (libellé affiché, rangé dans `lexique.dart`)
 - **Voie** : `marrelin`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : force (5)
@@ -50,21 +51,23 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 
 ## Fiche : Corvin
 
+- **Classe** : Assassin (libellé affiché, rangé dans `lexique.dart`)
 - **Voie** : `corvin`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : discrétion (5)
-- **Points forts** : expert en zoologie, discret.
-- **Points faibles** : peu fort (1).
+- **Points forts** : discrétion et coups précis.
+- **Points faibles** : intelligence basse (2).
 
 | Compétence | Niveau |
 |---|---|
-| Agilité | 2 |
-| Force | 1 |
-| Intelligence | 4 |
+| Agilité | 3 |
+| Force | 2 |
+| Intelligence | 2 |
 | Discrétion | 5 |
 
 ## Fiche : Lysande
 
+- **Classe** : Archère (libellé affiché, rangé dans `lexique.dart`)
 - **Voie** : `lysande`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : agilité (4)
@@ -80,18 +83,19 @@ Chaque compétence est bonus une fois et malus une fois, et la paire d'une route
 
 ## Fiche : Ondine Tallis
 
+- **Classe** : Mage (libellé affiché, rangé dans `lexique.dart`)
 - **Voie** : `ondine_tallis`
 - **Rang** : 0 · **Renom** : 0 · **Souffle** : 20
 - **Compétence la plus haute** : intelligence (5)
 - **Points forts** : cartographie et archéologie.
-- **Points faibles** : peu d'endurance, peu fort (1).
+- **Points faibles** : peu d'endurance, peu fort (2).
 
 | Compétence | Niveau |
 |---|---|
 | Agilité | 2 |
-| Force | 1 |
+| Force | 2 |
 | Intelligence | 5 |
-| Discrétion | 4 |
+| Discrétion | 3 |
 
 ---
 
