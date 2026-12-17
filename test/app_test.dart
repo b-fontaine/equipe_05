@@ -10,6 +10,7 @@ void main() {
     tester,
   ) async {
     await ouvrirApplication(tester);
+    await ouvrirLesJets(tester);
     final contexte = tester.element(find.byType(JetsPage));
 
     expect(Localizations.localeOf(contexte), const Locale('fr', 'FR'));

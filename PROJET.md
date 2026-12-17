@@ -31,11 +31,11 @@ Chaque passeur a un niveau dans quatre compétences : **agilité**, **force**, *
 | Passeur | Agilité | Force | Intelligence | Discrétion | Points forts et points faibles |
 |---|---|---|---|---|---|
 | Dr Marrelin | 3 | **5** | 2 | 2 | Force et escalade, intelligence basse |
-| Corvin | 2 | 1 | 4 | **5** | Expert en zoologie, discret, peu fort |
+| Corvin | 3 | 2 | 2 | **5** | Discrétion et coups précis, intelligence basse |
 | Lysande | **4** | 3 | 2 | 3 | Combat et souplesse, se déplace sans bruit |
-| Ondine Tallis | 2 | 1 | **5** | 4 | Cartographie et archéologie, peu d'endurance |
+| Ondine Tallis | 2 | 2 | **5** | 3 | Cartographie et archéologie, peu d'endurance |
 
-Chaque gain de rang ajoute **+1 dans chacune des quatre compétences**. Exemple : Corvin au rang 3 a agilité 5, force 4, intelligence 7, discrétion 8 (total 24).
+Chaque gain de rang ajoute **+1 dans chacune des quatre compétences**. Exemple : Corvin au rang 3 a agilité 6, force 5, intelligence 5, discrétion 8 (total 24).
 
 Chaque passeur a aussi **20 points de souffle** au rang 0 : la même valeur pour tous. Chaque gain de rang ajoute **2 points de souffle** et **+1 dans chaque compétence**. Les rangs vont de **0 à 10**. Au rang 10, un passeur a 40 points de souffle et +10 dans chaque compétence par rapport au rang 0.
 
@@ -152,6 +152,7 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - 16/12/2026 : le renom total nécessaire pour atteindre un rang vaut 1,5 fois celui du rang précédent (100 pour le rang 1, 3 844 pour le rang 10), au lieu de 1,5 fois le renom à gagner entre deux rangs ; cette décision remplace celle du 04/12/2026 sur les seuils. Décidé par l'équipe. Accord du professeur : validé.
 
+- 17/12/2026 : chaque passeur reçoit une classe d'aventurier affichée sur sa fiche (Dr Marrelin : guerrier ; Corvin : assassin ; Lysande : archère ; Ondine Tallis : mage), et l'interface prend un thème aventurier. La classe est un libellé : elle ne change ni les compétences ni les règles, et le domaine ne la connaît pas. Décidé par l'équipe. Accord du professeur : à compléter.
 - 16/12/2026 : les noms des quatre passeurs sont remplacés par des noms inventés (Dr Marrelin, Corvin, Lysande, Ondine Tallis) pour respecter la règle du monde original ; les codes de voie deviennent `marrelin`, `corvin`, `lysande` et `ondine_tallis`, et les chiffres et capacités des fiches ne changent pas (cette décision remplace celle du 04/12/2026 sur l'inspiration d'une œuvre existante). Décidé par l'équipe. Accord du professeur : validé.
 
 - 16/12/2026 : la story du choix du passeur passe en première (story 1) ; le choix des personnages se fait sur la première interface, puis l'on passe à l'inscription (nouvelle story 2). Décidé par l'équipe. Pourquoi : le joueur choisit son personnage avant tout le reste. Accord du professeur : validé.

@@ -14,6 +14,9 @@ Future<void> choisirLysande(WidgetTester tester) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text('Continuer vers le jugement'));
   await tester.pumpAndSettle();
+  // Le prologue de l'histoire précède l'écran de jugement.
+  await tester.tap(find.text('Entrer dans les Marches'));
+  await tester.pumpAndSettle();
 }
 
 Future<void> juger(WidgetTester tester, String eclat) async {

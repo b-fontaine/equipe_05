@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/lexique.dart';
 import '../../passeurs/domain/entities/voie.dart';
+import 'fiche_de_passeur.dart';
 import 'partie_cubit.dart';
 import 'partie_state.dart';
 
@@ -49,13 +50,14 @@ class _Choix extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Wrap(
-          spacing: 8,
+          spacing: 12,
+          runSpacing: 12,
           children: [
             for (final voie in Voie.values)
-              ChoiceChip(
-                label: Text(libelleVoie(voie)),
-                selected: voie == voieChoisie,
-                onSelected: (_) => cubit.choisir(voie),
+              FicheDePasseur(
+                voie: voie,
+                choisi: voie == voieChoisie,
+                onChoisir: () => cubit.choisir(voie),
               ),
           ],
         ),

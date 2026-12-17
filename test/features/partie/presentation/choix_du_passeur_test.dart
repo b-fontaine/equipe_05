@@ -2,7 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:projet_fil_rouge/features/passeurs/presentation/registre_page.dart';
-import 'package:projet_fil_rouge/features/traversees/presentation/traversee_page.dart';
+import 'package:projet_fil_rouge/features/partie/presentation/prologue_page.dart';
 
 import '../../../helpers/ouvrir_application.dart';
 
@@ -30,7 +30,7 @@ void main() {
     expect(find.text('Passeur choisi : Corvin'), findsNothing);
   });
 
-  testWidgets('on ne passe au jugement qu’après avoir choisi son passeur', (
+  testWidgets('on ne lance l’histoire qu’après avoir choisi son passeur', (
     tester,
   ) async {
     await ouvrirApplication(tester);
@@ -46,8 +46,8 @@ void main() {
     await tester.tap(find.text('Continuer vers le jugement'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(TraversePage), findsOneWidget);
-    expect(find.text('Juger la traversée'), findsOneWidget);
+    expect(find.byType(ProloguePage), findsOneWidget);
+    expect(find.text('Entrer dans les Marches'), findsOneWidget);
   });
 
   testWidgets('le bouton Registre de la barre reste inactif sans passeur', (
@@ -71,7 +71,7 @@ void main() {
     expect(find.byType(RegistrePage), findsOneWidget);
   });
 
-  testWidgets('depuis le jugement, le joueur revient au choix de son passeur', (
+  testWidgets('depuis le prologue, le joueur revient au choix de son passeur', (
     tester,
   ) async {
     await ouvrirApplication(tester);
@@ -83,7 +83,7 @@ void main() {
     await tester.tap(find.byTooltip('Retour'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(TraversePage), findsNothing);
+    expect(find.byType(ProloguePage), findsNothing);
     expect(find.text('Passeur choisi : Lysande'), findsOneWidget);
   });
 }

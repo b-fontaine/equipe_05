@@ -2,59 +2,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/di/injection.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
-import '../../partie/domain/regles/exiger_passeur_choisi.dart';
-import '../../partie/presentation/choix_du_passeur_section.dart';
-import '../../partie/presentation/partie_cubit.dart';
-import '../../partie/presentation/partie_state.dart';
-import '../../passeurs/presentation/registre_page.dart';
-import '../../traversees/presentation/traversee_cubit.dart';
-import '../../traversees/presentation/traversee_page.dart';
 import '../domain/entities/jet.dart';
 import 'jets_cubit.dart';
 import 'jets_state.dart';
-
-/// Ouvre le registre du comptoir (story 2), par la barre ou après le choix du passeur.
-/// Sans passeur choisi, la règle [exigerPasseurChoisi] refuse : on reste sur cet écran.
-void _ouvrirLeRegistre(BuildContext context) {
-  final etat = context.read<PartieCubit>().state;
-  try {
-    exigerPasseurChoisi(etat is PartiePrete ? etat.choisi : null);
-  } on AucunPasseurChoisi catch (refus) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(refus.toString())));
-    return;
-  }
-  Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => const RegistrePage()));
-}
-
-/// Ouvre l'écran de jugement des traversées, interface qui suit le choix du passeur.
-/// Sans passeur choisi, la règle [exigerPasseurChoisi] refuse : on reste sur cet écran.
-void _ouvrirLeJugement(BuildContext context) {
-  final etat = context.read<PartieCubit>().state;
-  try {
-    exigerPasseurChoisi(etat is PartiePrete ? etat.choisi : null);
-  } on AucunPasseurChoisi catch (refus) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(refus.toString())));
-    return;
-  }
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      // Cubit créé à l'ouverture : il relit le passeur en jeu à chaque visite.
-      builder: (_) => BlocProvider(
-        create: (_) => sl<TraverseeCubit>()..charger(),
-        child: const TraversePage(),
-      ),
-    ),
-  );
-}
-
-/// Vrai quand le joueur a choisi son passeur : seul cas où l'on passe à l'interface suivante.
-bool _passeurEstChoisi(PartieState state) =>
-    state is PartiePrete && state.choisi != null;
 
 class JetsPage extends StatelessWidget {
   const JetsPage({super.key});
@@ -64,19 +15,8 @@ class JetsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Jets de dé'),
-        actions: [
-          BlocBuilder<PartieCubit, PartieState>(
-            builder: (context, state) => TextButton(
-              onPressed: _passeurEstChoisi(state)
-                  ? () => _ouvrirLeRegistre(context)
-                  : null,
-              child: const Text('Registre'),
-            ),
-          ),
-          const Padding(
-            padding: .symmetric(horizontal: 8),
-            child: SelecteurDeRole(),
-          ),
+        actions: const [
+          Padding(padding: .symmetric(horizontal: 8), child: SelecteurDeRole()),
         ],
       ),
       body: BlocConsumer<JetsCubit, JetsState>(
@@ -113,11 +53,6 @@ class _Contenu extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          // Première étape : choisir son passeur (story 1), puis passer au jugement des traversées.
-          const ChoixDuPasseurSection(),
-          const SizedBox(height: 8),
-          const _ContinuerVersLeJugement(),
-          const Divider(height: 32),
           const Text('Degré de difficulté : ${JetsCubit.ddDemonstration}'),
           const SizedBox(height: 8),
           Wrap(
@@ -161,21 +96,4 @@ class _Contenu extends StatelessWidget {
   }
 
   String _verdict(Jet jet) => jet.reussi ? 'Réussite' : 'Échec';
-}
-
-/// Bouton qui mène au jugement des traversées : il n'est actif qu'une fois le passeur choisi.
-class _ContinuerVersLeJugement extends StatelessWidget {
-  const _ContinuerVersLeJugement();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<PartieCubit, PartieState>(
-      builder: (context, state) => FilledButton(
-        onPressed: _passeurEstChoisi(state)
-            ? () => _ouvrirLeJugement(context)
-            : null,
-        child: const Text('Continuer vers le jugement'),
-      ),
-    );
-  }
 }

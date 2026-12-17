@@ -20,3 +20,11 @@ Future<void> ouvrirApplication(
   await tester.pumpWidget(const App());
   await tester.pumpAndSettle();
 }
+
+/// Ouvre l'écran des jets (dé de démonstration) depuis la page d'accueil, qui est le choix du passeur.
+Future<void> ouvrirLesJets(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('Jets de dé (démonstration)'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Jets de dé (démonstration)'));
+  await tester.pumpAndSettle();
+}

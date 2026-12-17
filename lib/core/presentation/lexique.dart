@@ -20,3 +20,62 @@ String libelleVerdict(Verdict verdict) => switch (verdict.issue) {
   null =>
     'Éclat ${verdict.eclat} : l’issue dépend du total (règle 3, pas encore disponible).',
 };
+
+/// Points forts d'un passeur, tels qu'ils figurent sur sa fiche (docs/fiches_personnages.md).
+String pointsForts(Voie voie) => switch (voie) {
+  Voie.marrelin => 'force et escalade',
+  Voie.corvin => 'discrétion et coups précis',
+  Voie.lysande => 'combat, souplesse et déplacement sans bruit',
+  Voie.ondineTallis => 'cartographie et archéologie',
+};
+
+/// Point faible d'un passeur, tel qu'il figure sur sa fiche.
+String pointFaible(Voie voie) => switch (voie) {
+  Voie.marrelin => 'intelligence basse (2)',
+  Voie.corvin => 'intelligence basse (2)',
+  Voie.lysande => 'intelligence basse (2)',
+  Voie.ondineTallis => 'peu d’endurance, peu fort (2)',
+};
+
+/// Prologue commun à toutes les parties : le lieu, le comptoir et la règle de la lune.
+const prologueDuJeu =
+    'La brume avale les routes une nuit sur deux. Au comptoir des Passeurs, '
+    'on tient le registre de chaque traversée : à chaque départ, on tire '
+    'l’éclat de la lune, et la lune seule dit si le passage tient ou se rompt. '
+    'Pleine cendrelune, rien ne peut vous arrêter ; lune noire, rien ne peut '
+    'vous sauver. L’intendante des Marches vous confie aujourd’hui votre '
+    'premier convoi.';
+
+/// Classe d'aventurier d'un passeur, affichée sur sa fiche et dans le prologue.
+String classeDuPasseur(Voie voie) => switch (voie) {
+  Voie.marrelin => 'Guerrier',
+  Voie.corvin => 'Assassin',
+  Voie.lysande => 'Archère',
+  Voie.ondineTallis => 'Mage',
+};
+
+/// Histoire de départ d'un passeur, lue après son choix.
+String histoireDuPasseur(Voie voie) => switch (voie) {
+  Voie.marrelin =>
+    'Le Dr Marrelin est un guerrier des Marches de Cendrelune : vingt saisons '
+        'à tenir la tête des convois, l’épée au côté et le bouclier au bras. Sa '
+        'force n’a d’égale que sa franchise : il avance toujours en tête, et '
+        'réfléchit ensuite. Ce matin, il fourbit sa lame et signe le registre '
+        'du comptoir.',
+  Voie.corvin =>
+    'Corvin est un assassin des Marches de Cendrelune : on ne l’entend jamais '
+        'arriver, et c’est pour cela que les convois l’engagent. Il connaît '
+        'chaque bête par son cri, et son corbeau lui sert d’éclaireur. Ce '
+        'matin, il signe le registre du comptoir sans un mot, ses dagues '
+        'cachées sous sa cape.',
+  Voie.lysande =>
+    'Lysande est une archère qui a grandi sur les toits et les passerelles des '
+        'Marches de Cendrelune, où l’on apprend à tirer sans faire de bruit. '
+        'Rien ne l’impressionne sauf les calculs, qu’elle laisse volontiers aux '
+        'autres. Ce matin, elle bande son arc et signe le registre du comptoir.',
+  Voie.ondineTallis =>
+    'Ondine Tallis est une mage qui dresse les cartes des Marches de '
+        'Cendrelune et réveille ce que les brumes ont enseveli. Elle sait tout '
+        'des ruines et des sortilèges, mais peu de chose du poids d’un sac. Ce '
+        'matin, elle prend son bâton et signe le registre du comptoir.',
+};
