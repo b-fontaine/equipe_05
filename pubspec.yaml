@@ -50,3 +50,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Portraits des passeurs (crédits : assets/portraits/CREDITS.md).
+  assets:
+    - assets/portraits/

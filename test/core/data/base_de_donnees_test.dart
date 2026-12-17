@@ -50,6 +50,44 @@ void main() {
     ]);
   });
 
+  test(
+    'la table passeurs a les colonnes attendues, en ASCII snake_case',
+    () async {
+      final colonnes = await base
+          .customSelect('PRAGMA table_info(passeurs)')
+          .get();
+
+      expect(colonnes.map((c) => c.read<String>('name')), [
+        'id',
+        'voie',
+        'rang',
+        'renom',
+        'souffle',
+        'agilite',
+        'force',
+        'intelligence',
+        'discretion',
+      ]);
+    },
+  );
+
+  test('la base refuse un passeur au souffle négatif', () async {
+    final insertion = base
+        .into(base.passeurs)
+        .insert(
+          PasseursCompanion.insert(
+            voie: 'lysande',
+            souffle: -1,
+            agilite: 4,
+            force: 3,
+            intelligence: 2,
+            discretion: 3,
+          ),
+        );
+
+    await expectLater(insertion, throwsA(isA<SqliteException>()));
+  });
+
   test('la base refuse un jet de valeur 0', () async {
     final insertion = base
         .into(base.jets)
